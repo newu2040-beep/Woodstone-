@@ -274,7 +274,7 @@ private fun TaskCard(task: Todo, p: WoodstonePalette, onToggle: () -> Unit, onDe
                 .clickable { onToggle() },
             contentAlignment = Alignment.Center
         ) {
-            AnimatedVisibility(task.done, enter = scaleIn(spring()) + fadeIn(), exit = scaleOut() + fadeOut()) {
+            if (task.done) {
                 Icon(Icons.Rounded.Check, null, tint = p.accentInk, modifier = Modifier.size(17.dp))
             }
         }
